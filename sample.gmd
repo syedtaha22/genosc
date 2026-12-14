@@ -1,0 +1,33 @@
+---
+title: Genosc, test file
+subtitle: I am testing if this works?
+summary: Common presentation tools are too difficult to useCommon presentation tools are too difficult to use. Genos is a language for making presentations and genosc is the compiler. I am working on it..... Genos is a language for making presentations and genosc is the compiler. I am working on it....
+author: Syed Taha
+date: 2026-12-14
+use: talk
+theme: genos
+closing: Toodles!
+---
+
+@section This is section 1
+
+@slide This is a slide in section 1
+Some text in the slide
+
+@stats
+  @item "4"
+  Some stats, wow
+
+  @item "30"
+  Bye bye?
+  @item "1 IR"
+  Why not two?
+@end
+
+@notes
+This is some random note
+@end
+
+
+@slide Another Slide
+This is fun (barely)
