@@ -1,0 +1,69 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 680" width="1100" height="680">
+  <defs>
+    <style>
+      .state { fill: #f6f8fa; stroke: #24292f; stroke-width: 2; }
+      .state.accepting { fill: #eef4ff; stroke: #1f2328; stroke-width: 2; }
+      .state-inner { fill: none; stroke: #1f2328; stroke-width: 1.5; }
+      .state-label { font: 600 14px ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; fill: #1f2328; text-anchor: middle; }
+      .state-sub { font: 500 12px ui-monospace, SFMono-Regular, Menlo, monospace; fill: #57606a; text-anchor: middle; }
+      .edge { fill: none; stroke: #24292f; stroke-width: 1.7; }
+      .edge-label { font: 500 11.5px ui-monospace, SFMono-Regular, Menlo, monospace; fill: #1f2328; text-anchor: middle; }
+    </style>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0,1.2 L 9.5,5 L 0,8.8 z" fill="#24292f"/>
+    </marker>
+  </defs>
+
+  <!-- Edges -->
+    <path d="M 36,295 L 87,295" class="edge" marker-end="url(#arrow)"/>
+  <path d="M 191.6,263.9 Q 311.0,184.2 445.1,138.6" class="edge" marker-end="url(#arrow)"/>
+  <path d="M 198.0,276.8 Q 500.0,173.0 800.1,276.1" class="edge" marker-end="url(#arrow)"/>
+  <path d="M 200.9,299.1 Q 324.2,308.1 443.2,333.1" class="edge" marker-end="url(#arrow)"/>
+  <path d="M 184.5,334.7 Q 299.0,449.8 446.6,512.4" class="edge" marker-end="url(#arrow)"/>
+  <path d="M 553.0,138.0 Q 689.0,184.2 806.8,262.8" class="edge" marker-end="url(#arrow)"/>
+  <path d="M 477.2,68.8 C 454.0,10.0 546.0,10.0 523.6,67.0" class="edge" marker-end="url(#arrow)"/>
+  <path d="M 799.1,291.1 Q 672.2,282.4 554.5,325.2" class="edge" marker-end="url(#arrow)"/>
+  <path d="M 555.9,348.9 Q 682.8,357.6 800.5,314.8" class="edge" marker-end="url(#arrow)"/>
+  <path d="M 477.2,396.2 C 454.0,455.0 546.0,455.0 523.6,398.0" class="edge" marker-end="url(#arrow)"/>
+  <path d="M 814.8,334.0 Q 698.8,446.5 553.0,511.4" class="edge" marker-end="url(#arrow)"/>
+  <path d="M 540.2,496.0 Q 656.2,383.5 802.0,318.6" class="edge" marker-end="url(#arrow)"/>
+  <path d="M 477.2,586.2 C 454.0,645.0 546.0,645.0 523.6,588.0" class="edge" marker-end="url(#arrow)"/>
+  <path d="M 906.2,272.2 C 977.0,249.0 977.0,341.0 908.0,318.6" class="edge" marker-end="url(#arrow)"/>
+
+  <!-- Edge Labels -->
+    <text x="293.6" y="184.7" class="edge-label">"---"</text>
+  <text x="499.5" y="214.2" class="edge-label">not "---", not fence, not unclosed "&lt;!--"</text>
+  <text x="330.3" y="298.9" class="edge-label">open fence (``` / ~~~)</text>
+  <text x="258.0" y="447.1" class="edge-label">col 0 "&lt;!--"</text>
+  <text x="258.0" y="462.1" class="edge-label">no "--&gt;"</text>
+  <text x="705.5" y="184.3" class="edge-label">"---"</text>
+  <text x="500.0" y="11.5" class="edge-label">not "---"</text>
+  <text x="668.5" y="283.8" class="edge-label">open fence (``` / ~~~)</text>
+  <text x="630.1" y="366.5" class="edge-label">close fence</text>
+  <text x="630.1" y="381.5" class="edge-label">(c^m, m&gt;=n)</text>
+  <text x="488.0" y="468.5" class="edge-label">not close fence</text>
+  <text x="735.3" y="450.6" class="edge-label">col 0 "&lt;!--"</text>
+  <text x="735.3" y="465.6" class="edge-label">no "--&gt;"</text>
+  <text x="593.6" y="409.2" class="edge-label">contains</text>
+  <text x="593.6" y="424.2" class="edge-label">"--&gt;"</text>
+  <text x="500.0" y="658.5" class="edge-label">no "--&gt;"</text>
+  <text x="1035.0" y="283.5" class="edge-label">not fence,</text>
+  <text x="1035.0" y="298.5" class="edge-label">not unclosed</text>
+  <text x="1035.0" y="313.5" class="edge-label">"&lt;!--"</text>
+
+  <!-- States -->
+    <circle cx="145" cy="295" r="56" class="state accepting"/>
+  <circle cx="145" cy="295" r="49" class="state-inner"/>
+  <text x="145" y="300" class="state-label">Start</text>
+  <circle cx="500" cy="120" r="56" class="state"/>
+  <text x="500" y="125" class="state-label">FrontMatter</text>
+  <circle cx="500" cy="345" r="56" class="state"/>
+  <text x="500" y="341" class="state-label">CodeFence</text>
+  <text x="500" y="361" class="state-sub">(c, n)</text>
+  <circle cx="500" cy="535" r="56" class="state"/>
+  <text x="500" y="531" class="state-label">Html</text>
+  <text x="500" y="550" class="state-label">Comment</text>
+  <circle cx="855" cy="295" r="56" class="state accepting"/>
+  <circle cx="855" cy="295" r="49" class="state-inner"/>
+  <text x="855" y="300" class="state-label">Normal</text>
+</svg>
