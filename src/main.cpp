@@ -3,6 +3,7 @@
 #include<string>
 
 #include "genos/lexer/scanner.hpp"
+#include "genos/parser/parser.hpp"
 
 
 // program to read take a .gmd file and print lines
@@ -22,13 +23,19 @@ int main(int argc, char **argv) {
     }
 
     std::string source((std::istreambuf_iterator<char>(file)), std::istreambuf_iterator<char>());
-    genos::lexer::Scanner scanner(source);
-
-    for (const genos::lexer::Token &tok : scanner.tokenize()) {
-        std::cout << tok << "\n";
-    }
-
     file.close();
 
-    return 0;
+    genos::lexer::Scanner scanner(source);
+    std::vector<genos::lexer::Token> tokens = scanner.tokenize();
+
+    genos::parser::Parser parser(tokens);
+    genos::parser::Deck deck = parser.parse();
+
+
+    for (const genos::parser::SyntaxError &err : deck.errors) {
+        std::cerr << path << ":" << err.line << ": error: " << err.message << "\n";
+    }
+
+    genos::parser::print_ast(std::cout, deck);
+    return deck.errors.empty() ? 0 : 1;
 }
