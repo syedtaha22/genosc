@@ -1,4 +1,5 @@
 #include "genos/lexer/dfa.hpp"
+#include "genos/utils/text.hpp"
 
 #include <array>
 #include <initializer_list>
@@ -17,18 +18,6 @@ namespace genos::lexer {
         
         constexpr std::size_t index(LineClass c) { return static_cast<std::size_t>(c); }
         constexpr std::size_t index(State s) { return static_cast<std::size_t>(s); }
-
-        bool is_space(char c) { return c == ' ' || c == '\t' || c == '\r' || c == '\n'; }
-
-        std::string_view trim_left(std::string_view s) {
-            while (!s.empty() && is_space(s.front())) s.remove_prefix(1);
-            return s;
-        }
-
-        std::string_view trim_right(std::string_view s) {
-            while (!s.empty() && is_space(s.back())) s.remove_suffix(1);
-            return s;
-        }
 
         bool has(std::string_view s, std::string_view sub) {
             return s.find(sub) != std::string_view::npos;

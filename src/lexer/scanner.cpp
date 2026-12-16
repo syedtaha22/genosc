@@ -1,28 +1,9 @@
 #include "genos/lexer/scanner.hpp"
+#include "genos/utils/text.hpp"
 
 namespace genos::lexer {
 
     namespace {
-
-        bool is_space(char c) { return c == ' ' || c == '\t' || c == '\r' || c == '\n'; }
-
-        bool is_digit(char c) { return c >= '0' && c <= '9'; }
-
-        bool is_alpha(char c) { return (c >= 'a' && c <= 'z') || (c >= 'A' && c <= 'Z'); }
-
-        bool is_ident_char(char c) { return is_alpha(c) || is_digit(c) || c == '_' || c == '-'; }
-
-        std::string_view trim_left(std::string_view s) {
-            while (!s.empty() && is_space(s.front())) s.remove_prefix(1);
-            return s;
-        }
-
-        std::string_view trim_right(std::string_view s) {
-            while (!s.empty() && is_space(s.back())) s.remove_suffix(1);
-            return s;
-        }
-
-        std::string_view trim(std::string_view s) { return trim_right(trim_left(s)); }
 
         bool read_directive(std::string_view line, std::string &name, std::string &value) {
             std::string_view t = trim_left(line);
