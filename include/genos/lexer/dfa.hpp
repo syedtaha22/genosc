@@ -3,6 +3,8 @@
  * @brief DFA for line-level tokenization of Genos Markdown (.gmd) source text.
  */
 
+#pragma once
+
 #include <cstddef>
 #include <string_view>  
 

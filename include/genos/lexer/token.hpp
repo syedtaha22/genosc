@@ -1,7 +1,6 @@
 /**
  * @file token.hpp
  * @brief Line-level tokens emitted by the lexer.
- * 
  */
 
 #pragma once
