@@ -4,7 +4,6 @@ subtitle: I am testing if this works?
 summary: Common presentation tools are too difficult to use. Genos is a language for making presentations and genosc is the compiler. I am working on it....
 author: Syed Taha
 date: 2026-12-14
-use: talk
 theme: genos
 closing: Toodles!
 ---

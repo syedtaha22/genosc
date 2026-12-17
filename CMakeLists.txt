@@ -13,6 +13,7 @@ add_executable(genosc
     src/lexer/token.cpp
     src/parser/parser.cpp
     src/parser/ast.cpp
+    src/sema/sema.cpp
 )
 target_include_directories(genosc PRIVATE include)
 target_compile_options(genosc PRIVATE -Wall -Wextra -Wpedantic)
